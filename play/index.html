@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arena, a Unity 6 roguelite by Shivam Rathore</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0d1018; overflow: hidden; font: 600 15px/1.4 system-ui, sans-serif; color: #e8ecf8; }
+    #unity-container, canvas { width: 100%; height: 100%; display: block; outline: 0; }
+    #load { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; background: #0d1018; padding: 24px; }
+    #bar { width: min(320px, 70vw); height: 14px; border: 2px solid #3a4260; border-radius: 4px; padding: 2px; margin: auto; }
+    #bar i { display: block; height: 100%; background: #1fc7e8; transform-origin: left; transform: scaleX(0); transition: transform .2s; }
+    a { color: #1fc7e8; }
+  </style>
+</head>
+<body>
+  <div id="unity-container"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+  <div id="load" role="status"><span id="msg">Loading Arena</span><div id="bar"><i></i></div></div>
+  <script src="Build/WebGL.loader.js"></script>
+  <script>
+    const canvas = document.getElementById('unity-canvas'), load = document.getElementById('load'), msg = document.getElementById('msg');
+    const fail = (e) => { console.error(e); load.style.display = ''; msg.innerHTML = 'Arena could not start in this browser.<br><a href="https://srathore.itch.io/arena" target="_blank" rel="noopener">Play it on itch.io</a>'; document.getElementById('bar').style.display = 'none'; };
+    if (typeof createUnityInstance === 'undefined') fail('loader missing');
+    else createUnityInstance(canvas, {
+      arguments: [], dataUrl: 'Build/WebGL.data.unityweb', frameworkUrl: 'Build/WebGL.framework.js.unityweb', codeUrl: 'Build/WebGL.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets', companyName: 'DefaultCompany', productName: 'Arena', productVersion: '0.1.0',
+    }, (p) => { document.querySelector('#bar i').style.transform = `scaleX(${p})`; if (p >= 0.9) msg.textContent = 'Starting Unity'; })
+      .then(() => { load.remove(); canvas.focus(); parent !== window && parent.postMessage('arena-ready', location.origin); }).catch(fail);
+  </script>
+</body>
+</html>

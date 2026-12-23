@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1233">
+  <meta name="description" content="Shivam Rathore, game developer. Cocos Creator, Cocos2d-JS and Unity 6. A playable portfolio: scroll to run through it, then fight the boss.">
+  <title>Shivam Rathore, Game Developer</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#campaign">Skip to experience</a>
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="#home" aria-label="Shivam Rathore, back to start"><img src="images/favicon.svg" alt="" width="30" height="30"><span>Shivam Rathore</span></a>
+    <button class="level-btn" data-open="levels" aria-haspopup="dialog"><span class="pips" aria-hidden="true"></span><span class="level-name">Spawn point</span></button>
+    <div class="bar-right">
+      <span class="coins" title="Coins collected on the bridges"><i aria-hidden="true"></i><b id="coins">0</b><span class="sr"> coins collected</span></span>
+      <button class="icon-btn" data-open="trophies" aria-haspopup="dialog" aria-label="Achievements"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5c0 3 1.5 5 4 5M17 6h3.5c0 3-1.5 5-4 5M12 14v4M8 20h8"/></svg><b id="trophyCount">0</b></button>
+      <button class="icon-btn only-mouse" id="debug" aria-pressed="false" aria-label="Debug view" title="Debug view (G)"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button>
+      <button class="icon-btn" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      <a class="key small" href="images/Shivam_Rathore_Game_Developer.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 0 -->
+    <section class="sec home" id="home" data-station="0" style="--lv:#2fd4f2">
+      <div class="wrap">
+        <h1>Shivam<br>Rathore</h1>
+        <p class="lead">I’m a game developer. I build 2D educational and multiplayer games in Cocos Creator and Cocos2d-JS, and I shipped my own roguelite in Unity 6.</p>
+        <div class="row">
+          <button class="key" id="press-start">Press start</button>
+          <a class="key alt" href="#boss" data-fight>Skip to the boss fight</a>
+        </div>
+        <p class="hint"><span class="only-mouse">Scroll to run. Click anywhere to shoot. Something is hiding beside every bridge.</span><span class="only-touch">Scroll to run. Tap the scenery to shoot. Something is hiding beside every bridge.</span></p>
+      </div>
+    </section>
+    <div class="gate" style="--lv:#5ce6b8"><p>Level 1</p><h2>Player select</h2></div>
+
+    <!-- 1 -->
+    <section class="sec player" id="player" data-station="1" style="--lv:#5ce6b8">
+      <div class="wrap player-grid">
+        <div class="panel sheet">
+          <div class="who"><img src="images/portrait.jpg" alt="Portrait of Shivam Rathore" width="600" height="800" loading="lazy"><div><h3>Shivam Rathore</h3><p>Game developer<br>Ghaziabad, India</p></div></div>
+          <p>About two years of making games that children play on phones, tablets and the web. I like the whole loop: gameplay code, game feel, performance, then reading the data to see if players finish.</p>
+          <dl class="stats">
+            <div><dt>Game templates shipped</dt><dd data-count="15">15</dd></div>
+            <div><dt>Lift in completion rate</dt><dd>20–40%</dd></div>
+            <div><dt>Platforms: web, iOS, Android</dt><dd data-count="3">3</dd></div>
+            <div><dt>DSA problems solved</dt><dd><span data-count="1500">1500</span>+</dd></div>
+          </dl>
+        </div>
+        <div class="turntable" aria-hidden="true"><span>Drag to turn</span></div>
+        <div class="panel wardrobe">
+          <h3>Skin</h3>
+          <div class="skins" role="group" aria-label="Choose a hero skin"></div>
+          <p class="skin-note">Your pick follows you into the boss fight.</p>
+          <h3>Emote</h3>
+          <div class="emotes"><button class="key small alt" data-emote="wave">Wave</button><button class="key small alt" data-emote="dance">Dance</button><button class="key small alt" data-emote="flip">Backflip</button></div>
+        </div>
+      </div>
+    </section>
+    <div class="gate" style="--lv:#ffd23f"><p>Level 2</p><h2>The campaign</h2></div>
+
+    <!-- 2 -->
+    <section class="sec campaign" id="campaign" data-station="2" style="--lv:#ffd23f">
+      <div class="wrap">
+        <header class="head"><h2>Two and a bit years of shipping games at SplashLearn</h2>
+          <p>Learning games for children, running on web, iOS and Android from one codebase.</p></header>
+
+        <div class="quests">
+          <article class="panel quest">
+            <div class="q-top"><h3>Software Engineer</h3><span>Jan 2025 to Oct 2026</span></div>
+            <p class="q-org">StudyPad India (SplashLearn), Gurugram</p>
+            <ul>
+              <li><b>Owned “Flip-N-Find” alone.</b> A card game in the Logic &amp; Thinking category, from first line of code to production on every platform.</li>
+              <li><b>Delivered 15 new game templates</b> for “Grammar”, a suite of template-based games on one shared architecture.</li>
+              <li><b>Raised completion rates by 20–40%</b> across Logic &amp; Thinking and Art &amp; Creativity games, through A/B-tested changes that stayed backward compatible.</li>
+              <li><b>Built real-time multiplayer features</b> for games children play together.</li>
+              <li><b>Kept games fast</b> with spritesheets, compressed assets, scale-9 sprites, object pooling and lazy loading.</li>
+              <li><b>Made them feel good</b> with Spine animation, physics, SFX, VFX and voice-overs.</li>
+              <li><b>Automated the boring parts</b> with AI agents and a Figma-to-prefab pipeline. <a href="#forge">See level 4</a>.</li>
+            </ul>
+            <p class="tags">Cocos Creator, Cocos2d-JS, TypeScript, JavaScript, Spine, Mixpanel</p>
+          </article>
+          <article class="panel quest minor">
+            <div class="q-top"><h3>Software Development Engineer Intern</h3><span>Jul 2024 to Jan 2025</span></div>
+            <p class="q-org">StudyPad India (SplashLearn)</p>
+            <ul>
+              <li><b>Raised playable completion by 20%</b> with the frontend of an adaptive algorithm that skips activities too similar to ones a child has done.</li>
+              <li><b>Built animations in Flutter</b> and moved a complete screen over from React.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="panel lab" id="memory">
+          <div class="lab-text">
+            <h3>Play a round</h3>
+            <p>Flip-N-Find was a memory game, so here’s a small one made for this page. Find all six pairs.</p>
+            <p class="mem-stat"><b id="memMoves">0</b> moves, <b id="memPairs">0</b> of 6 pairs</p>
+            <button class="key small" id="memReset">Shuffle</button>
+          </div>
+          <div class="mem-grid" role="group" aria-label="Memory card game"></div>
+        </div>
+      </div>
+    </section>
+    <div class="gate" style="--lv:#ff5a62"><p>Level 3</p><h2>Arena</h2></div>
+
+    <!-- 3 -->
+    <section class="sec arena" id="arena" data-station="3" style="--lv:#ff5a62">
+      <div class="wrap">
+        <header class="head"><h2>Arena, a roguelite I built in Unity&nbsp;6</h2>
+          <p>Survive the wave, pick one of three upgrades, see how far you get. Eight designed waves, then endless mode. My solo project, from first prototype to release.</p>
+          <div class="row"><a class="key alt" href="https://srathore.itch.io/arena" target="_blank" rel="noopener">itch.io page</a><a class="key alt" href="https://youtu.be/THOvgOhbxhk" target="_blank" rel="noopener">Trailer</a><a class="key alt" href="https://github.com/shivam9089/roguelite" target="_blank" rel="noopener">Source code</a></div></header>
+
+        <div class="cab" id="cab">
+          <video src="media/arena.mp4" poster="images/arena-gameplay.jpg" muted loop playsinline preload="none" aria-label="Arena gameplay footage"></video>
+          <div class="cab-cover"><button class="key big" id="arena-play">Play Arena here</button><p><span class="only-mouse">WASD to move, mouse to aim and fire, Space to dash. Downloads about 15 MB.</span><span class="only-touch">The Unity build needs a keyboard or gamepad. On a phone, try the boss fight on level 6.</span></p></div>
+          <div class="cab-tools" hidden><button class="key small alt" id="arena-full">Fullscreen</button><button class="key small alt" id="arena-quit">Quit</button></div>
+        </div>
+
+        <dl class="facts">
+          <div><dd>0 bytes</dd><dt>garbage per frame in a 40-enemy fight, enforced by a test</dt></div>
+          <div><dd data-count="32">32</dd><dt>automated edit mode and play mode tests</dt></div>
+          <div><dd>15 MB</dd><dt>WebGL build, playable in a browser</dt></div>
+          <div><dd data-count="3">3</dd><dt>enemy types with state-machine AI on a NavMesh</dt></div>
+        </dl>
+
+        <div class="panel lab ai-lab">
+          <div class="lab-text">
+            <h3>Get inside an enemy’s head</h3>
+            <p>This is the ranged enemy’s state machine, using the same numbers as the game. Drag the blue player around, and behind the wall.</p>
+            <ol class="states"><li data-s="Chase"><b>Chase</b> when you’re out of range or out of sight</li><li data-s="Attack"><b>Attack</b> within 9 m with a clear line of sight</li><li data-s="Retreat"><b>Retreat</b> when you get closer than 4 m</li></ol>
+            <p class="ai-read" aria-live="off"></p>
+            <p class="small">Once it’s attacking, range grows to 10.35 m, so it doesn’t flicker between states at the edge.</p>
+          </div>
+          <canvas id="ai" tabindex="0" role="img" aria-label="Interactive top-down view of the enemy AI. Use arrow keys or drag to move the player."></canvas>
+        </div>
+
+        <div class="panel lab bus-lab">
+          <div class="lab-text">
+            <h3>Fire an event</h3>
+            <p>Gameplay code never calls audio, effects or UI. It raises C# events, and other systems listen. Raise one and see who reacts.</p>
+            <div class="bus-btns" role="group" aria-label="Raise a game event"></div>
+          </div>
+          <div class="bus"><code class="bus-code" aria-live="polite">Pick an event</code><ul class="bus-subs"></ul></div>
+        </div>
+
+        <div class="notes">
+          <article><h3>A custom toon shader</h3><p>Custom HLSL for URP: stepped lighting with shadows, rim light, and a hit flash per renderer that stays SRP Batcher compatible.</p></article>
+          <article><h3>Designers can tune it</h3><p>Waves, upgrades and sounds are ScriptableObjects. Upgrades use weighted random picks with rarity and stack limits.</p></article>
+          <article><h3>The bug that only shipped builds had</h3><p>In WebGL the screen was black. URP had stripped the post-processing shader. Testing the real build in a browser is how I caught it.</p></article>
+          <article><h3>One command to release</h3><p>Scenes, prefabs and the NavMesh are generated from code. A script runs the tests, builds WebGL and records the trailer.</p></article>
+        </div>
+      </div>
+    </section>
+    <div class="gate" style="--lv:#ff9a3d"><p>Level 4</p><h2>The tool forge</h2></div>
+
+    <!-- 4 -->
+    <section class="sec forge" id="forge" data-station="4" style="--lv:#ff9a3d">
+      <div class="wrap">
+        <header class="head"><h2>I build tools so teams can build games faster</h2>
+          <p>At SplashLearn I used AI agents and editor extensions to take repetitive work out of game production.</p></header>
+
+        <div class="panel pipe">
+          <div class="pipe-head"><h3>Figma to Cocos prefab</h3><p>Placing sprites by hand from a design is slow. A Figma plugin exported positions and sizes, and an extension script generated the prefab. Try a simplified version: drag the layers, then export.</p></div>
+          <figure><figcaption>Design, 480 × 270</figcaption><div class="figma" id="figma"></div></figure>
+          <button class="key" id="export">Export prefab</button>
+          <figure><figcaption>Cocos nodes, origin at the centre, y up</figcaption><pre class="prefab" id="prefab" tabindex="0"></pre></figure>
+        </div>
+
+        <div class="panel d2c">
+          <div class="d2c-text">
+            <h3>Design-to-Code</h3>
+            <p>The same idea as a personal project. Give it a screenshot and an agent writes the UI, renders it, compares the result with the original pixel by pixel, and fixes what’s off.</p>
+            <ul class="plain"><li><b>60 of 60</b> benchmark renders built</li><li><b>76 to 84%</b> on the hardest screen, thanks to the correction loop</li><li><b>0 of 4</b> prompt injections followed</li></ul>
+            <div class="row"><a class="key small" href="https://shivam9089.github.io/design-to-code/" target="_blank" rel="noopener">Watch replays</a><a class="key small alt" href="https://github.com/shivam9089/design-to-code" target="_blank" rel="noopener">Source code</a></div>
+          </div>
+          <div class="shots">
+            <div class="shot-view"><img src="images/d2c-diff.jpg" alt="Visual diff with scores and numbered problem regions" width="1451" height="733" loading="lazy"></div>
+            <div class="shot-tabs" role="group" aria-label="Design-to-Code screens">
+              <button aria-pressed="true" data-src="images/d2c-diff.jpg" data-alt="Visual diff with scores and numbered problem regions">Visual diff</button>
+              <button aria-pressed="false" data-src="images/d2c-run.jpg" data-alt="Agent run streaming its steps next to the rendered preview">Agent run</button>
+              <button aria-pressed="false" data-src="images/d2c-replays.jpg" data-alt="Gallery of recorded agent runs with their scores">Replays</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="gate" style="--lv:#b98cff"><p>Level 5</p><h2>Skill tree</h2></div>
+
+    <!-- 5 -->
+    <section class="sec skills" id="skills" data-station="5" style="--lv:#b98cff">
+      <div class="wrap">
+        <header class="head"><h2>What I’ve unlocked so far</h2><p>Pick a skill to see where I used it.</p></header>
+        <div class="panel tree"><div class="branches"></div><p class="skill-info" aria-live="polite"></p></div>
+        <p class="aside">I also know React, Flutter, Dart, HTML and CSS from product work.</p>
+        <div class="edu">
+          <h3>Tutorial levels</h3>
+          <p><b>B.Tech, Computer Science and Engineering</b><span>Raj Kumar Goel Institute of Technology, 2020 to 2024. GPA 8.36/10</span></p>
+          <p><b>Class 12 and 10, CBSE</b><span>Gautam Public Sr. Sec. School, 93.8% and GPA 9.6/10</span></p>
+          <p><b>1500+ DSA problems</b><span><a href="https://auth.geeksforgeeks.org/user/shivamrathorgvh7" target="_blank" rel="noopener">GeeksforGeeks</a>, <a href="https://leetcode.com/shivam_rathore43/" target="_blank" rel="noopener">LeetCode</a> and <a href="https://www.codingninjas.com/codestudio/profile/shivam_rathore" target="_blank" rel="noopener">CodeStudio</a></span></p>
+        </div>
+      </div>
+    </section>
+    <div class="gate" style="--lv:#ff5277"><p>Level 6</p><h2>Boss fight</h2></div>
+
+    <!-- 6 -->
+    <section class="sec boss" id="boss" data-station="6" style="--lv:#ff5277">
+      <div class="wrap">
+        <header class="head"><h2>Every game dev’s real enemy: The Frame Drop</h2>
+          <p>Three waves of bugs, then a boss that refuses to run at 60 fps. The upgrades are the tricks I use at work. Takes about three minutes.</p></header>
+        <div class="fight-home">
+          <div class="fight" id="fight" tabindex="-1" aria-label="Ship It, a small arena game"><canvas></canvas></div>
+          <div class="fight-cover"><button class="key big start">Start the fight</button><p><span class="only-mouse">WASD to move, mouse to aim and fire, Space to dash. Gamepad works too.</span><span class="only-touch">Drag anywhere to move. You aim and fire automatically. Tap Dash to dodge.</span></p></div>
+        </div>
+        <p class="aside">Built for this page in Three.js: pooled bullets, enemies and particles. Turn “Game feel” off mid-fight to see how much shake, hit-stop and flashes add.</p>
+      </div>
+    </section>
+    <div class="gate" style="--lv:#ffd23f"><p>Final level</p><h2>Join the party</h2></div>
+
+    <!-- 7 -->
+    <section class="sec contact" id="contact" data-station="7" style="--lv:#ffd23f">
+      <div class="wrap">
+        <h2>Looking for a player two?</h2>
+        <p class="lead">I’m open to game developer roles. If you’re making something fun, I’d like to hear about it.</p>
+        <div class="row"><a class="key big" href="mailto:srathore4315@gmail.com">Email me</a><button class="key alt big" id="copy" data-copy="srathore4315@gmail.com">Copy address</button></div>
+        <p class="links"><a href="https://github.com/shivam9089" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/shivamrathore-/" target="_blank" rel="noopener">LinkedIn</a><a href="https://srathore.itch.io/arena" target="_blank" rel="noopener">itch.io</a><a href="images/Shivam_Rathore_Game_Developer.pdf" target="_blank" rel="noopener">Resume</a></p>
+        <p class="run-stats"></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="levels" aria-labelledby="levels-h"><div class="dlg"><h2 id="levels-h">Level select</h2><ol class="level-list"></ol><button class="key small alt" data-close>Close</button></div></dialog>
+  <dialog id="trophies" aria-labelledby="troph-h"><div class="dlg"><h2 id="troph-h">Achievements</h2><ul class="trophy-list"></ul><div class="row"><button class="key small alt" data-close>Close</button><button class="text-btn" id="wipe">Reset progress</button></div></div></dialog>
+  <div class="toasts" role="status"></div>
+  <pre class="debug-read" hidden></pre>
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
